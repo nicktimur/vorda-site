@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorda · Rota</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #000; color: #fff; font-family: -apple-system, system-ui, sans-serif; }
+  header { padding: 20px 20px 8px; }
+  .brand { color: #C8F03C; font-weight: 900; letter-spacing: 4px; font-size: 13px; }
+  h1 { margin: 6px 0 0; font-size: 30px; }
+  #map { height: 58vh; margin: 12px 16px; border-radius: 20px; }
+  .stats { display: flex; gap: 24px; padding: 4px 20px 12px; }
+  .stats b { display: block; font-size: 24px; }
+  .stats span { color: #a1a1a6; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+  .actions { display: flex; flex-direction: column; gap: 10px; padding: 8px 20px 28px; }
+  a.btn { display: block; text-align: center; padding: 15px; border-radius: 16px; font-weight: 700; text-decoration: none; }
+  a.primary { background: #C8F03C; color: #000; }
+  a.secondary { background: #1c1c1e; color: #fff; }
+  p.note { color: #8e8e93; font-size: 13px; padding: 0 20px; }
+  #error { display: none; padding: 40px 20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">VORDA</div>
+  <h1 id="name">Rota</h1>
+</header>
+<div id="error"><p id="errorText">Bu rota bağlantısı okunamadı. Bağlantının tamamını kopyaladığından emin ol.</p></div>
+<div id="map"></div>
+<div class="stats" id="stats"></div>
+<div class="actions">
+  <a class="btn primary" id="open" href="#">Vorda'da aç</a>
+  <a class="btn secondary" id="download" href="https://apps.apple.com/app/id6830373016">Vorda'yı indir</a>
+</div>
+<p class="note" id="note">Rota bu bağlantının içinde taşınır ve yalnızca senin tarayıcında çizilir; Vorda'nın sunucusu yok, rotayı kimseye göndermez ya da saklamaz. Harita görüntüleri OpenStreetMap'ten yüklenir. Başlangıç ve bitiş paylaşan kişinin gizliliği için gizlenmiş olabilir.</p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function () {
+  // Sayfa ziyaretçinin tarayıcı diliyle açılır (uygulamanın 11 dili); bilinmeyen dilde İngilizce.
+  var T = {
+    tr: { route: 'Rota', open: "Vorda'da aç", download: "Vorda'yı indir", distance: 'Mesafe', time: 'Süre', lean: 'En fazla yatma', h: 'sa', m: 'dk',
+          error: 'Bu rota bağlantısı okunamadı. Bağlantının tamamını kopyaladığından emin ol.',
+          note: "Rota bu bağlantının içinde taşınır ve yalnızca senin tarayıcında çizilir; Vorda'nın sunucusu yok, rotayı kimseye göndermez ya da saklamaz. Harita görüntüleri OpenStreetMap'ten yüklenir. Başlangıç ve bitiş paylaşan kişinin gizliliği için gizlenmiş olabilir." },
+    en: { route: 'Route', open: 'Open in Vorda', download: 'Get Vorda', distance: 'Distance', time: 'Time', lean: 'Max lean', h: 'h', m: 'min',
+          error: "This route link couldn't be read. Make sure you copied the whole link.",
+          note: "The route travels inside this link and is drawn only in your browser; Vorda has no server and never sends or stores it. Map images load from OpenStreetMap. The start and end may be hidden for the sharer's privacy." },
+    de: { route: 'Route', open: 'In Vorda öffnen', download: 'Vorda laden', distance: 'Strecke', time: 'Dauer', lean: 'Max. Schräglage', h: 'Std.', m: 'Min.',
+          error: 'Dieser Routenlink konnte nicht gelesen werden. Prüfe, ob du den ganzen Link kopiert hast.',
+          note: 'Die Route steckt in diesem Link und wird nur in deinem Browser gezeichnet; Vorda hat keinen Server und sendet oder speichert sie nicht. Kartenbilder kommen von OpenStreetMap. Start und Ziel können zum Schutz der teilenden Person ausgeblendet sein.' },
+    es: { route: 'Ruta', open: 'Abrir en Vorda', download: 'Descargar Vorda', distance: 'Distancia', time: 'Tiempo', lean: 'Inclinación máx.', h: 'h', m: 'min',
+          error: 'No se pudo leer este enlace de ruta. Asegúrate de haber copiado el enlace completo.',
+          note: 'La ruta viaja dentro de este enlace y solo se dibuja en tu navegador; Vorda no tiene servidor y no la envía ni la guarda. Las imágenes del mapa se cargan desde OpenStreetMap. El inicio y el final pueden estar ocultos por privacidad.' },
+    fr: { route: 'Itinéraire', open: 'Ouvrir dans Vorda', download: 'Télécharger Vorda', distance: 'Distance', time: 'Durée', lean: 'Angle max.', h: 'h', m: 'min',
+          error: "Impossible de lire ce lien d'itinéraire. Vérifie que tu as copié le lien en entier.",
+          note: "L'itinéraire voyage dans ce lien et n'est dessiné que dans ton navigateur ; Vorda n'a pas de serveur et ne l'envoie ni ne le stocke. Les images de carte viennent d'OpenStreetMap. Le départ et l'arrivée peuvent être masqués par confidentialité." },
+    it: { route: 'Percorso', open: 'Apri in Vorda', download: 'Scarica Vorda', distance: 'Distanza', time: 'Durata', lean: 'Piega max', h: 'h', m: 'min',
+          error: 'Impossibile leggere questo link. Assicurati di aver copiato il link completo.',
+          note: 'Il percorso viaggia dentro questo link ed è disegnato solo nel tuo browser; Vorda non ha server e non lo invia né lo conserva. Le immagini della mappa arrivano da OpenStreetMap. Partenza e arrivo possono essere nascosti per privacy.' },
+    pt: { route: 'Rota', open: 'Abrir no Vorda', download: 'Baixar o Vorda', distance: 'Distância', time: 'Tempo', lean: 'Inclinação máx.', h: 'h', m: 'min',
+          error: 'Não foi possível ler este link de rota. Verifique se copiou o link inteiro.',
+          note: 'A rota viaja dentro deste link e é desenhada só no seu navegador; o Vorda não tem servidor e não a envia nem guarda. As imagens do mapa vêm do OpenStreetMap. O início e o fim podem estar ocultos por privacidade.' },
+    ru: { route: 'Маршрут', open: 'Открыть в Vorda', download: 'Скачать Vorda', distance: 'Расстояние', time: 'Время', lean: 'Макс. наклон', h: 'ч', m: 'мин',
+          error: 'Не удалось прочитать ссылку на маршрут. Убедитесь, что скопировали её целиком.',
+          note: 'Маршрут хранится в самой ссылке и рисуется только в вашем браузере; у Vorda нет сервера, маршрут никуда не отправляется и не сохраняется. Карта загружается из OpenStreetMap. Начало и конец могут быть скрыты ради приватности.' },
+    ar: { route: 'المسار', open: 'افتح في Vorda', download: 'نزّل Vorda', distance: 'المسافة', time: 'المدة', lean: 'أقصى ميلان', h: 'س', m: 'د',
+          error: 'تعذّرت قراءة رابط المسار. تأكد من نسخ الرابط كاملًا.',
+          note: 'المسار محفوظ داخل هذا الرابط ويُرسم في متصفحك فقط؛ لا يملك Vorda خادمًا ولا يرسل المسار أو يحفظه. صور الخريطة تُحمّل من OpenStreetMap. قد تكون البداية والنهاية مخفيتين لخصوصية المرسل.' },
+    ja: { route: 'ルート', open: 'Vordaで開く', download: 'Vordaを入手', distance: '距離', time: '時間', lean: '最大バンク角', h: '時間', m: '分',
+          error: 'このルートのリンクを読み取れませんでした。リンク全体をコピーしたか確認してください。',
+          note: 'ルートはこのリンクの中にあり、あなたのブラウザでのみ描画されます。Vordaにはサーバーがなく、送信も保存もしません。地図画像はOpenStreetMapから読み込まれます。共有者のプライバシーのため出発地と到着地が隠されている場合があります。' },
+    zh: { route: '路线', open: '在 Vorda 中打开', download: '下载 Vorda', distance: '距离', time: '时长', lean: '最大压弯', h: '小时', m: '分钟',
+          error: '无法读取此路线链接。请确认复制了完整链接。',
+          note: '路线保存在此链接中，只在你的浏览器里绘制；Vorda 没有服务器，不会发送或保存路线。地图图像来自 OpenStreetMap。为保护分享者隐私，起点和终点可能被隐藏。' }
+  };
+  var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().split('-')[0];
+  var t = T[lang] || T.en;
+  var locale = lang === 'zh' ? 'zh-CN' : lang;
+  document.documentElement.lang = lang;
+  if (lang === 'ar') document.documentElement.dir = 'rtl';
+  document.getElementById('name').textContent = t.route;
+  document.getElementById('open').textContent = t.open;
+  document.getElementById('download').textContent = t.download;
+  document.getElementById('errorText').textContent = t.error;
+  document.getElementById('note').textContent = t.note;
+  document.title = 'Vorda · ' + t.route;
+  // Biçim (Vorda RouteLink v1): base64url("v1;<ad>;<km×10>;<sn>;<yatma>;<polyline>")
+  function decodeFragment(hash) {
+    var b64 = hash.replace(/^#/, '').replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var text = new TextDecoder().decode(bytes);
+    var parts = text.split(';');
+    if (parts.length < 6 || parts[0] !== 'v1') throw new Error('format');
+    return { name: parts[1], km: Number(parts[2]) / 10, seconds: Number(parts[3]), lean: Number(parts[4]),
+             points: decodePolyline(parts.slice(5).join(';')) };
+  }
+  function decodePolyline(s) {
+    var i = 0, lat = 0, lon = 0, out = [];
+    function next() {
+      var result = 0, shift = 0, b;
+      do { b = s.charCodeAt(i++) - 63; result |= (b & 0x1f) << shift; shift += 5; } while (b >= 0x20 && i < s.length);
+      return (result & 1) ? ~(result >> 1) : (result >> 1);
+    }
+    while (i < s.length) { lat += next(); lon += next(); out.push([lat / 1e5, lon / 1e5]); }
+    return out;
+  }
+  function duration(s) { var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? h + ' ' + t.h + ' ' + m + ' ' + t.m : m + ' ' + t.m; }
+  try {
+    var route = decodeFragment(location.hash);
+    if (route.points.length < 2) throw new Error('empty');
+    document.getElementById('name').textContent = route.name || t.route;
+    var stats = [];
+    if (route.km > 0) stats.push([route.km.toLocaleString(locale, { maximumFractionDigits: 1 }) + ' km', t.distance]);
+    if (route.seconds > 0) stats.push([duration(route.seconds), t.time]);
+    if (route.lean > 0) stats.push([route.lean + '°', t.lean]);
+    // innerHTML yerine textContent: çeviriler ve sayılar HTML olarak yorumlanmaz.
+    var box = document.getElementById('stats');
+    stats.forEach(function (s) {
+      var d = document.createElement('div'), b = document.createElement('b'), sp = document.createElement('span');
+      b.textContent = s[0]; sp.textContent = s[1]; d.appendChild(b); d.appendChild(sp); box.appendChild(d);
+    });
+    document.getElementById('open').href = 'vorda://route' + location.hash;
+    var map = L.map('map', { zoomControl: false, attributionControl: true });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+    var line = L.polyline(route.points, { color: '#C8F03C', weight: 5 }).addTo(map);
+    map.fitBounds(line.getBounds(), { padding: [24, 24] });
+  } catch (e) {
+    document.getElementById('error').style.display = 'block';
+    document.getElementById('map').style.display = 'none';
+    document.getElementById('open').style.display = 'none';
+  }
+})();
+</script>
+</body>
+</html>

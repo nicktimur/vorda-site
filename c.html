@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorda · Beni geç</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #000; color: #fff; font-family: -apple-system, system-ui, sans-serif; }
+  header { padding: 24px 20px 8px; }
+  .brand { color: #C8F03C; font-weight: 900; letter-spacing: 4px; font-size: 13px; }
+  h1 { margin: 6px 0 4px; font-size: 32px; }
+  .sub { color: #a1a1a6; font-size: 16px; margin: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; }
+  .tile { background: #1c1c1e; border-radius: 18px; padding: 16px; }
+  .tile b { display: block; font-size: 26px; }
+  .tile span { color: #a1a1a6; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+  .tile.hero { grid-column: 1 / -1; background: #C8F03C; color: #000; }
+  .tile.hero span { color: #2b3300; }
+  .actions { display: flex; flex-direction: column; gap: 10px; padding: 8px 20px 28px; }
+  a.btn { display: block; text-align: center; padding: 15px; border-radius: 16px; font-weight: 700; text-decoration: none; }
+  a.primary { background: #C8F03C; color: #000; }
+  a.secondary { background: #1c1c1e; color: #fff; }
+  p.note { color: #8e8e93; font-size: 13px; padding: 0 20px 24px; }
+  #error { display: none; padding: 40px 20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">VORDA</div>
+  <h1 id="title">Beni geç</h1>
+  <p class="sub" id="sub"></p>
+</header>
+<div id="error"><p id="errorText"></p></div>
+<div class="grid" id="grid"></div>
+<div class="actions">
+  <a class="btn primary" id="open" href="#">Vorda'da kıyasla</a>
+  <a class="btn secondary" id="download" href="https://apps.apple.com/app/id6830373016">Vorda'yı indir</a>
+</div>
+<p class="note" id="note"></p>
+<script>
+(function () {
+  // Ziyaretçinin tarayıcı diliyle açılır (uygulamanın 11 dili); bilinmeyen dilde İngilizce.
+  var T = {
+    tr: { title: 'Beni geç', sub: '{0} seni yarışa çağırıyor.', friend: 'Bir sürücü', open: "Vorda'da kıyasla", download: "Vorda'yı indir",
+          week: 'Bu hafta', month: 'Bu ay', longest: 'En uzun sürüş', rides: 'Sürüş', hours: 'Motorda', badges: 'Rozet', streak: 'Hedef serisi', h: 'sa', wk: 'hafta',
+          error: 'Bu bağlantı okunamadı. Bağlantının tamamını kopyaladığından emin ol.',
+          note: "Bu değerler bağlantının içinde taşınır ve yalnızca senin tarayıcında gösterilir; Vorda'nın sunucusu yok, konum ya da hız paylaşılmaz. Vorda'yı kurduysan \"Vorda'da kıyasla\" ile kendi değerlerinle yan yana gör." },
+    en: { title: 'Beat me', sub: '{0} challenges you.', friend: 'A rider', open: 'Compare in Vorda', download: 'Get Vorda',
+          week: 'This week', month: 'This month', longest: 'Longest ride', rides: 'Rides', hours: 'On the bike', badges: 'Badges', streak: 'Goal streak', h: 'h', wk: 'wk',
+          error: "This link couldn't be read. Make sure you copied the whole link.",
+          note: "These numbers travel inside this link and are shown only in your browser; Vorda has no server, and no location or speed is shared. If you have Vorda, tap \"Compare in Vorda\" to see them next to yours." },
+    de: { title: 'Schlag mich', sub: '{0} fordert dich heraus.', friend: 'Ein Fahrer', open: 'In Vorda vergleichen', download: 'Vorda laden',
+          week: 'Diese Woche', month: 'Dieser Monat', longest: 'Längste Fahrt', rides: 'Fahrten', hours: 'Auf dem Bike', badges: 'Abzeichen', streak: 'Zielserie', h: 'Std.', wk: 'Wo.',
+          error: 'Dieser Link konnte nicht gelesen werden. Prüfe, ob du den ganzen Link kopiert hast.',
+          note: 'Diese Werte stecken in diesem Link und werden nur in deinem Browser angezeigt; Vorda hat keinen Server, Standort und Tempo werden nicht geteilt. Mit Vorda tippst du auf „In Vorda vergleichen“, um sie neben deinen zu sehen.' },
+    fr: { title: 'Bats-moi', sub: '{0} te lance un défi.', friend: 'Un motard', open: 'Comparer dans Vorda', download: 'Télécharger Vorda',
+          week: 'Cette semaine', month: 'Ce mois-ci', longest: 'Plus longue sortie', rides: 'Sorties', hours: 'Sur la moto', badges: 'Badges', streak: 'Série d’objectifs', h: 'h', wk: 'sem.',
+          error: "Impossible de lire ce lien. Vérifie que tu as copié le lien en entier.",
+          note: "Ces valeurs voyagent dans ce lien et ne s'affichent que dans ton navigateur ; Vorda n'a pas de serveur, ni position ni vitesse ne sont partagées. Avec Vorda, touche « Comparer dans Vorda » pour les voir à côté des tiennes." },
+    es: { title: 'Supérame', sub: '{0} te desafía.', friend: 'Un motero', open: 'Comparar en Vorda', download: 'Descargar Vorda',
+          week: 'Esta semana', month: 'Este mes', longest: 'Ruta más larga', rides: 'Rutas', hours: 'En la moto', badges: 'Insignias', streak: 'Racha de metas', h: 'h', wk: 'sem.',
+          error: 'No se pudo leer este enlace. Asegúrate de haber copiado el enlace completo.',
+          note: 'Estos valores viajan dentro de este enlace y solo se muestran en tu navegador; Vorda no tiene servidor y no comparte ubicación ni velocidad. Si tienes Vorda, toca «Comparar en Vorda» para verlos junto a los tuyos.' },
+    it: { title: 'Battimi', sub: '{0} ti sfida.', friend: 'Un motociclista', open: 'Confronta in Vorda', download: 'Scarica Vorda',
+          week: 'Questa settimana', month: 'Questo mese', longest: 'Giro più lungo', rides: 'Giri', hours: 'In moto', badges: 'Badge', streak: 'Serie obiettivi', h: 'h', wk: 'sett.',
+          error: 'Impossibile leggere questo link. Assicurati di aver copiato il link completo.',
+          note: 'Questi valori viaggiano dentro il link e sono mostrati solo nel tuo browser; Vorda non ha server e non condivide posizione né velocità. Se hai Vorda, tocca «Confronta in Vorda» per vederli accanto ai tuoi.' },
+    pt: { title: 'Me supere', sub: '{0} desafia você.', friend: 'Um motociclista', open: 'Comparar no Vorda', download: 'Baixar o Vorda',
+          week: 'Esta semana', month: 'Este mês', longest: 'Maior pilotagem', rides: 'Pilotagens', hours: 'Na moto', badges: 'Medalhas', streak: 'Sequência de metas', h: 'h', wk: 'sem.',
+          error: 'Não foi possível ler este link. Verifique se copiou o link inteiro.',
+          note: 'Estes valores viajam dentro deste link e aparecem só no seu navegador; o Vorda não tem servidor e não compartilha localização nem velocidade. Se tem o Vorda, toque em "Comparar no Vorda" para ver ao lado dos seus.' },
+    ru: { title: 'Обгони меня', sub: '{0} бросает тебе вызов.', friend: 'Мотоциклист', open: 'Сравнить в Vorda', download: 'Скачать Vorda',
+          week: 'Эта неделя', month: 'Этот месяц', longest: 'Самая длинная поездка', rides: 'Поездки', hours: 'На мотоцикле', badges: 'Значки', streak: 'Серия целей', h: 'ч', wk: 'нед.',
+          error: 'Не удалось прочитать ссылку. Убедись, что скопировал её целиком.',
+          note: 'Эти значения передаются внутри ссылки и показываются только в твоём браузере; у Vorda нет сервера, местоположение и скорость не передаются. Если у тебя есть Vorda, нажми «Сравнить в Vorda», чтобы увидеть их рядом со своими.' },
+    ar: { title: 'تجاوزني', sub: '{0} يتحدّاك.', friend: 'سائق دراجة', open: 'قارن في Vorda', download: 'نزّل Vorda',
+          week: 'هذا الأسبوع', month: 'هذا الشهر', longest: 'أطول رحلة', rides: 'الرحلات', hours: 'على الدراجة', badges: 'الشارات', streak: 'سلسلة الأهداف', h: 'س', wk: 'أسبوع',
+          error: 'تعذّرت قراءة هذا الرابط. تأكد من نسخ الرابط كاملًا.',
+          note: 'تنتقل هذه القيم داخل الرابط وتُعرض في متصفحك فقط؛ لا يملك Vorda خادمًا ولا تُشارك الموقع أو السرعة. إن كان لديك Vorda فاضغط «قارن في Vorda» لتراها بجانب قيمك.' },
+    ja: { title: '抜いてみろ', sub: '{0}からの挑戦状。', friend: 'ライダー', open: 'Vordaで比べる', download: 'Vordaを入手',
+          week: '今週', month: '今月', longest: '最長ライド', rides: 'ライド', hours: '乗車時間', badges: 'バッジ', streak: '目標連続', h: '時間', wk: '週',
+          error: 'このリンクを読み取れませんでした。リンク全体をコピーしたか確認してください。',
+          note: 'これらの数値はリンクの中にあり、あなたのブラウザでのみ表示されます。Vordaにはサーバーがなく、位置や速度は共有されません。Vordaをお持ちなら「Vordaで比べる」で自分の記録と並べて見られます。' },
+    zh: { title: '来超越我', sub: '{0} 向你发起挑战。', friend: '一位骑手', open: '在 Vorda 中比较', download: '下载 Vorda',
+          week: '本周', month: '本月', longest: '最长骑行', rides: '骑行', hours: '骑行时长', badges: '徽章', streak: '目标连续', h: '小时', wk: '周',
+          error: '无法读取此链接。请确认已复制完整链接。',
+          note: '这些数据保存在链接中，仅在你的浏览器里显示；Vorda 没有服务器，不分享位置或速度。如已安装 Vorda，点击“在 Vorda 中比较”即可与自己的数据并排查看。' }
+  };
+  var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().split('-')[0];
+  var t = T[lang] || T.en;
+  var locale = lang === 'zh' ? 'zh-CN' : lang;
+  document.documentElement.lang = lang;
+  if (lang === 'ar') document.documentElement.dir = 'rtl';
+  function set(id, text) { document.getElementById(id).textContent = text; }
+  set('title', t.title); set('open', t.open); set('download', t.download); set('errorText', t.error); set('note', t.note);
+  document.title = 'Vorda · ' + t.title;
+  // Biçim (Vorda CompareLink c1): base64url("c1;<ad>;<hafta km×10>;<ay km×10>;<en uzun km×10>;<sürüş>;<saat×10>;<rozet>;<seri>")
+  function decode(hash) {
+    var b64 = hash.replace(/^#/, '').replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var p = new TextDecoder().decode(bytes).split(';');
+    if (p.length !== 9 || p[0] !== 'c1') throw new Error('format');
+    var n = function (s) { var v = Number(s); return isFinite(v) && v >= 0 ? v : 0; };
+    return { name: p[1].trim(), week: n(p[2]) / 10, month: n(p[3]) / 10, longest: n(p[4]) / 10,
+             rides: n(p[5]), hours: n(p[6]) / 10, badges: n(p[7]), streak: n(p[8]) };
+  }
+  function num(v, digits) { return v.toLocaleString(locale, { maximumFractionDigits: digits }); }
+  try {
+    var c = decode(location.hash);
+    set('sub', t.sub.replace('{0}', c.name || t.friend));
+    var tiles = [
+      [num(c.week, 0) + ' km', t.week, true],
+      [num(c.month, 0) + ' km', t.month],
+      [num(c.longest, 0) + ' km', t.longest],
+      [num(c.rides, 0), t.rides],
+      [num(c.hours, 1) + ' ' + t.h, t.hours],
+      [num(c.badges, 0), t.badges],
+      [num(c.streak, 0) + ' ' + t.wk, t.streak]
+    ];
+    // innerHTML yerine textContent: ad ve sayılar HTML olarak yorumlanmaz.
+    var grid = document.getElementById('grid');
+    tiles.forEach(function (s) {
+      var d = document.createElement('div'), b = document.createElement('b'), sp = document.createElement('span');
+      d.className = 'tile' + (s[2] ? ' hero' : '');
+      b.textContent = s[0]; sp.textContent = s[1]; d.appendChild(b); d.appendChild(sp); grid.appendChild(d);
+    });
+    document.getElementById('open').href = 'vorda://compare' + location.hash;
+  } catch (e) {
+    document.getElementById('error').style.display = 'block';
+    document.getElementById('grid').style.display = 'none';
+    document.getElementById('open').style.display = 'none';
+  }
+})();
+</script>
+</body>
+</html>
