@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vorda Destek</title>
-<meta name="description" content="Vorda: motosikletlerin için bakım, yakıt, masraf ve sürüş takibi. Destek ve sık sorulan sorular.">
+<meta name="description" content="Vorda: motosikletlerin için bakım, yakıt, masraf ve sürüş takibi; başarımlar, gezdiğin illerin haritası ve paylaşım kartları. Destek ve sık sorulan sorular.">
 <link rel="icon" href="icon.png">
 <style>
-  :root { color-scheme: light dark; --accent: #47700a; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #c7f552; } }
+  :root { color-scheme: light dark; --accent: #2b3db8; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #7d99ff; } }
   body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 680px; margin: 0 auto; padding: 32px 16px 64px; }
   header { display: flex; align-items: center; gap: 16px; }
   header img { width: 72px; height: 72px; border-radius: 16px; }
@@ -17,8 +17,15 @@
   h3 { font-size: 16px; margin: 20px 0 4px; }
   p { margin: 4px 0 12px; }
   a { color: var(--accent); }
+  ul { margin: 4px 0 12px; padding-left: 20px; }
+  li { margin: 2px 0; }
   .muted { opacity: .7; font-size: 14px; }
   .box { padding: 16px; border-radius: 14px; background: color-mix(in srgb, currentColor 6%, transparent); }
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
+  .stores a, .stores span { display: inline-block; padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .stores a { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .stores a { color: #000; } }
+  .stores span { background: color-mix(in srgb, currentColor 8%, transparent); opacity: .8; }
   hr { margin: 48px 0; border: 0; border-top: 1px solid currentColor; opacity: .15; }
   nav { margin-top: 12px; font-size: 14px; }
 </style>
@@ -33,6 +40,23 @@
 </header>
 <nav><a href="#en">English</a> · <a href="privacy.html">Gizlilik Politikası / Privacy Policy</a></nav>
 
+<div class="stores">
+  <a href="https://apps.apple.com/app/id6830373016">App Store'dan indir</a>
+  <span>Android: yakında Google Play'de</span>
+</div>
+
+<h2>Vorda 2.0'da yeni</h2>
+<ul>
+  <li>Yeni Gece mavisi görünüm ve uygulama ikonu; eski renkler Ayarlar'dan hâlâ seçilebilir</li>
+  <li>Üç sekme: <strong>Garaj</strong>, <strong>Sürüşler</strong> ve <strong>Yaklaşanlar</strong>; birden çok motorun varsa yana kaydırarak geç</li>
+  <li>Sürüşler, yakıt dolumları ve bakımlar tek akışta; rekorların ve km başına maliyetin de orada</li>
+  <li><strong>Başarımlar</strong>: 100'den fazla madalya, gizli rozetler, 81 il haritası, haftalık hedef halkası ve aylık meydan okuma</li>
+  <li>Dört paylaşım kartı ve şeffaf çıkartma; rota bağlantısı, QR kod ve "Beni geç" bağlantısı</li>
+  <li>GPS ile kaydedilen sürüşler kilometreni kendisi günceller</li>
+  <li>Smart Bike göstergedeki yakıtı gerçek dolumlarınla karşılaştırır ve bağlantı koparsa kendini toparlar</li>
+  <li>iCloud yedekleme artık senin seçimin: sen izin vermeden Vorda iCloud'a bakmaz</li>
+</ul>
+
 <h2>Destek</h2>
 <div class="box">
 <p>Bir sorun mu var, bir öneri mi? Bana <a href="mailto:vordagarage@gmail.com?subject=Vorda%20destek">vordagarage@gmail.com</a> adresinden yaz. Uygulamada <strong>Ayarlar › Geri bildirim gönder</strong> de aynı adrese, uygulama sürümü ve cihaz bilgisiyle birlikte e-posta açar. Genelde 1–2 gün içinde dönerim.</p>
@@ -40,13 +64,21 @@
 
 <h2>Sık sorulan sorular</h2>
 <h3>Verilerim nerede saklanıyor?</h3>
-<p>Tüm kayıtların ve sürüşlerin iPhone'unda saklanır. iCloud eşitleme açıksa kendi iCloud hesabındaki özel alanda da tutulur; bu veriye benim dahil kimse erişemez. Ayrıntılar <a href="privacy.html">gizlilik politikasında</a>.</p>
-<h3>Telefon değiştirince verilerim gelir mi?</h3>
-<p>iCloud eşitleme açıksa yeni telefonda aynı Apple hesabıyla Vorda'yı açman yeterli; motorların birkaç saniye içinde gelir. Ayrıca <strong>Ayarlar › Tam yedek oluştur</strong> ile tek dosyalık tam yedek alıp istediğin yerde saklayabilirsin.</p>
+<p>Tüm kayıtların, sürüşlerin ve rozetlerin iPhone'unda saklanır. <strong>iCloud yedekleme</strong>yi açarsan kendi iCloud hesabındaki özel alanda da tutulur; bu veriye benim dahil kimse erişemez. Yedekleme kapalıyken Vorda iCloud'a hiçbir şey yazmaz ve oradan hiçbir şey okumaz. Ayrıntılar <a href="privacy.html">gizlilik politikasında</a>.</p>
+<h3>iCloud yedeklemeyi nasıl açar ya da kapatırım?</h3>
+<p>İlk açılışta Vorda sana sorar; sonra <strong>Ayarlar › iCloud yedekleme</strong>'den istediğin zaman değiştirebilirsin. Kapatınca veriler bu telefonda kalır, iCloud'dakilere dokunulmaz. Yeniden açtığında iCloud'da da veri varsa iki taraf yan yana gösterilir ve hangisiyle devam edeceğini sen seçersin; telefondaki silinecekse önce tam yedeği <strong>Dosyalar › Vorda</strong> klasörüne yazılır.</p>
+<h3>Telefon değiştirince ya da uygulamayı yeniden kurunca verilerim gelir mi?</h3>
+<p>iCloud yedekleme açıksa yeni telefonda aynı Apple hesabıyla Vorda'yı aç ve izin ver: Vorda iCloud'daki motorlarını, kayıt ve sürüş sayısını gösterir, geri yüklemeden önce sana sorar. Ayrıca <strong>Ayarlar › Tam yedek oluştur</strong> ile tek dosyalık tam yedek alıp istediğin yerde saklayabilirsin.</p>
 <h3>Eski MotoLog uygulamasındaki verilerimi nasıl taşırım?</h3>
 <p>MotoLog'da Ayarlar'dan tam yedek oluştur, Vorda'da <strong>Ayarlar › Geri yükle</strong> ile bu dosyayı seç.</p>
+<h3>Başarımlar nasıl kazanılır?</h3>
+<p>Rozetler sürüşlerinden, bakım, yakıt ve belge kayıtlarından kendiliğinden kazanılır; geçmiş kayıtlarından hak ettiklerin ilk açılışta hazır gelir. Bazıları gizlidir ve kazanınca görünür. Hepsi telefonunda hesaplanır, hiçbir sunucuya gitmez. Bahşiş rozetleri hiçbir özelliği açmaz.</p>
+<h3>81 il haritası nasıl doluyor?</h3>
+<p>Kaydettiğin her sürüşün rotasından birkaç nokta alınır ve hangi ilden geçtiğin iPhone'un adres servisiyle bulunur. Türkiye dışında eyalet ya da bölgeler, yurt dışı sürüşlerinde ülkeler sayılır. Bir il görünmüyorsa o sürüşün GPS ile kaydedilmiş olması gerekir; elle eklenen kilometre haritaya işlenmez.</p>
+<h3>Rota bağlantısı paylaşmak güvenli mi?</h3>
+<p>Rota bağlantının içinde taşınır ve yalnızca açan kişinin tarayıcısında çizilir; Vorda'nın sunucusu yok, rotayı saklamaz. Evinin yeri görünmesin diye başlangıç ve bitişin 400 metresi varsayılan olarak gizlenir. "Beni geç" bağlantısı yalnızca km, sürüş, saat, rozet ve seri sayılarını taşır; konum, rota ya da hız içermez.</p>
 <h3>Motorumu satıyorum, geçmişini nasıl veririm?</h3>
-<p>Motorun sayfasında <strong>Servis raporu (PDF)</strong> ile yazdırılabilir bir rapor oluşturabilir ya da <strong>Motosiklet geçmişini aktar</strong> ile yeni sahibinin kendi Vorda'sına aktarabileceği bir dosya gönderebilirsin.</p>
+<p>Motorun sayfasında <strong>Servis raporu (PDF)</strong> ile yazdırılabilir bir rapor oluşturabilir ya da <strong>Motosiklet geçmişini aktar</strong> ile yeni sahibinin kendi Vorda'sına aktarabileceği bir dosya ya da QR kod gönderebilirsin.</p>
 <h3>Fiş tarama doğru okumadı.</h3>
 <p>Fiş her zaman kaydetmeden önce düzenleyebileceğin bir formda gösterilir; yanlış alanı düzeltip kaydet. Fişin düz, iyi ışıklı ve tamamının kadrajda olması sonucu iyileştirir. Okuyamadığı fişi bana gönderirsen okumayı geliştirmeye çalışırım.</p>
 <h3>"Yazarak ekle" düğmesini göremiyorum.</h3>
@@ -54,17 +86,34 @@
 <h3>Bildirim gelmiyor.</h3>
 <p>iPhone Ayarlar › Bildirimler › Vorda'da izinlerin açık olduğundan emin ol. Vorda günde en fazla bir hatırlatma gönderir, 21:00–09:00 arasında sessiz kalır. Sürüş başladı ve bitti bildirimleri bu sınıra dahil değildir ve Ayarlar › Sürüş kaydı bölümünden kapatılabilir.</p>
 <h3>Sürüş kaydı nasıl çalışır?</h3>
-<p>Motorunun sayfasında <strong>Sürüşü başlat</strong>'a dokun; rota, mesafe, hız ve yatma açısı kaydedilir. Yatma açısı telefon motora sabitken doğru ölçülür, telefon cepteyse sayılmaz. GPS ve Bluetooth pil tüketimini artırır; uzun yolda telefonunu şarjda tut. Telefonu tutucuya sağlam tak ve sürerken kullanma.</p>
+<p>Motorunun sayfasında <strong>Sürüşü başlat</strong>'a dokun; rota, mesafe, hız ve yatma açısı kaydedilir, sürüş bitince kilometren kendiliğinden güncellenir. Bütün sürüşlerin <strong>Sürüşler</strong> sekmesinde gün gün listelenir. Yatma açısı telefon motora sabitken doğru ölçülür, telefon cepteyse sayılmaz. GPS ve Bluetooth pil tüketimini artırır; uzun yolda telefonunu şarjda tut. Telefonu tutucuya sağlam tak ve sürerken kullanma.</p>
 <h3>Smart Bike hangi motorlarla çalışır?</h3>
-<p>Şu an doğrulanmış model Peugeot XP400 GT: kilometre, yakıt, menzil, devir ve akü bilgisi Bluetooth ile doğrudan göstergeden gelir ve sürüş kontak açılınca kendiliğinden başlar. Diğer modeller deneyseldir ve test edilmemiştir. <strong>Ayarlar › Smart Bike uyumluluğu</strong> bölümünden kendi motorunla bağlantı testi yapıp raporu bize gönderebilirsin; böylece desteklenen modelleri artırabiliriz.</p>
+<p>Şu an doğrulanmış model Peugeot XP400 GT: kilometre, yakıt, menzil, devir ve akü bilgisi Bluetooth ile doğrudan göstergeden gelir, sürüş kontak açılınca kendiliğinden başlar ve göstergenin yakıt tüketimi gerçek dolumlarınla karşılaştırılır. Bağlantı koparsa Vorda kendini toparlar; canlı ekrandaki <strong>Bağlan</strong> ile elle de deneyebilirsin. Diğer modeller deneyseldir ve test edilmemiştir. <strong>Ayarlar › Smart Bike uyumluluğu</strong> bölümünden kendi motorunla bağlantı testi yapıp raporu bize gönderebilirsin; böylece desteklenen modelleri artırabiliriz.</p>
 <h3>Verilerimi nasıl tamamen silerim?</h3>
-<p>Uygulamayı silmek cihazdaki verileri siler. iCloud eşitleme kullandıysan iPhone Ayarlar › [adın] › iCloud › Hesap Depolamasını Yönet › Vorda'dan iCloud'daki verileri de silebilirsin.</p>
+<p>Uygulamayı silmek cihazdaki verileri siler. iCloud yedekleme kullandıysan uygulamayı yeniden kurduğunda "iCloud'dakini sil, sıfırdan başla ve yedekle" seçeneğiyle ya da iPhone Ayarlar › [adın] › iCloud › Hesap Depolamasını Yönet › Vorda'dan iCloud'daki verileri de silebilirsin.</p>
 <h3>Bahşiş vermek bir şey açıyor mu?</h3>
 <p>Hayır. Vorda'nın tüm özellikleri ücretsiz. "Bana bir kahve ısmarla" tamamen gönüllü bir destek.</p>
 
 <hr>
 
 <div id="en" lang="en">
+<div class="stores">
+  <a href="https://apps.apple.com/app/id6830373016">Download on the App Store</a>
+  <span>Android: coming soon to Google Play</span>
+</div>
+
+<h2>New in Vorda 2.0</h2>
+<ul>
+  <li>A new Midnight Blue look and app icon; the previous colors are still available in Settings</li>
+  <li>Three tabs: <strong>Garage</strong>, <strong>Rides</strong> and <strong>Coming up</strong>; with more than one bike, swipe sideways to switch</li>
+  <li>Rides, fill-ups and services in one feed, with your records and cost per kilometer or mile</li>
+  <li><strong>Achievements</strong>: 100+ medals, hidden badges, a map of the regions you've ridden through, a weekly goal ring and monthly challenges</li>
+  <li>Four share cards and a transparent sticker; route link, QR code and a "Beat me" link</li>
+  <li>Rides recorded with GPS update your mileage for you</li>
+  <li>Smart Bike checks the dashboard's fuel against your real fill-ups and reconnects on its own</li>
+  <li>iCloud backup is now your choice: Vorda doesn't look at iCloud until you allow it</li>
+</ul>
+
 <h2>Support</h2>
 <div class="box">
 <p>Found a problem or have an idea? Email me at <a href="mailto:vordagarage@gmail.com?subject=Vorda%20support">vordagarage@gmail.com</a>. In the app, <strong>Settings › Send feedback</strong> opens an email to the same address with the app version and device details. I usually reply within 1–2 days.</p>
@@ -72,11 +121,19 @@
 
 <h2>Frequently asked questions</h2>
 <h3>Where is my data stored?</h3>
-<p>All your records and rides are stored on your iPhone. If iCloud sync is on, they are also kept in a private area of your own iCloud account that nobody else, including me, can access. See the <a href="privacy.html">privacy policy</a> for details.</p>
-<h3>Will my data move to a new phone?</h3>
-<p>With iCloud sync on, just open Vorda on the new phone with the same Apple Account; your bikes arrive within seconds. You can also make a full single-file backup in <strong>Settings › Create full backup</strong> and keep it wherever you like.</p>
+<p>All your records, rides and badges are stored on your iPhone. If you turn on <strong>iCloud backup</strong>, they are also kept in a private area of your own iCloud account that nobody else, including me, can access. While backup is off, Vorda neither writes anything to iCloud nor reads anything from it. See the <a href="privacy.html#en">privacy policy</a> for details.</p>
+<h3>How do I turn iCloud backup on or off?</h3>
+<p>Vorda asks you the first time you open it; after that you can change it any time in <strong>Settings › iCloud backup</strong>. Turning it off keeps your data on this phone and leaves what's in iCloud untouched. If you turn it back on and iCloud also has data, both sides are shown and you choose which one to keep; if the phone's data is going to be removed, a full backup is written to <strong>Files › Vorda</strong> first.</p>
+<h3>Will my data move to a new phone or survive a reinstall?</h3>
+<p>With iCloud backup on, open Vorda on the new phone with the same Apple Account and allow it: Vorda shows your bikes and how many records and rides are in iCloud, and asks before restoring. You can also make a full single-file backup in <strong>Settings › Create full backup</strong> and keep it wherever you like.</p>
+<h3>How do I earn achievements?</h3>
+<p>Badges are earned automatically from your rides and your service, fuel and document records; the ones your past records already qualify for are waiting the first time you open the tab. Some are hidden until you earn them. Everything is calculated on your phone and nothing is sent to a server. Tip badges unlock no features.</p>
+<h3>How does the region map fill up?</h3>
+<p>A few points are taken from the route of every recorded ride, and your iPhone's address service finds which province, state or region you passed through; rides abroad count toward countries. A region only appears for rides recorded with GPS; mileage you enter by hand doesn't show on the map.</p>
+<h3>Is sharing a route link safe?</h3>
+<p>The route travels inside the link and is drawn only in the browser of whoever opens it; Vorda has no server and doesn't store it. To keep your home private, the first and last 400 meters are hidden by default. A "Beat me" link only carries totals for distance, rides, hours, badges and streak, with no location, route or speed.</p>
 <h3>I'm selling my bike. How do I hand over its history?</h3>
-<p>On the bike's page, use <strong>Service report (PDF)</strong> for a printable report, or <strong>Transfer motorcycle history</strong> to share a file that the new owner can import into their own Vorda.</p>
+<p>On the bike's page, use <strong>Service report (PDF)</strong> for a printable report, or <strong>Transfer motorcycle history</strong> to share a file or QR code that the new owner can import into their own Vorda.</p>
 <h3>Receipt scanning read something wrong.</h3>
 <p>A scanned receipt is always shown in a form you can edit before saving; just correct the field. A flat, well-lit receipt that fills the frame gives the best results.</p>
 <h3>I don't see "Type to log".</h3>
@@ -84,11 +141,11 @@
 <h3>I'm not getting notifications.</h3>
 <p>Check iPhone Settings › Notifications › Vorda. Vorda sends at most one reminder a day and stays quiet between 9 pm and 9 am. Ride started and finished notifications don't count toward this limit and can be turned off in Settings › Ride recording.</p>
 <h3>How does ride recording work?</h3>
-<p>On your bike's page, tap <strong>Start ride</strong>; the route, distance, speed and lean angle are recorded. Lean angle is accurate when the phone is mounted on the bike and isn't counted while it's in a pocket. GPS and Bluetooth increase battery use, so keep your phone charging on long rides. Mount your phone securely and don't use it while riding.</p>
+<p>On your bike's page, tap <strong>Start ride</strong>; the route, distance, speed and lean angle are recorded, and your mileage is updated when the ride ends. All your rides are listed day by day in the <strong>Rides</strong> tab. Lean angle is accurate when the phone is mounted on the bike and isn't counted while it's in a pocket. GPS and Bluetooth increase battery use, so keep your phone charging on long rides. Mount your phone securely and don't use it while riding.</p>
 <h3>Which motorcycles work with Smart Bike?</h3>
-<p>The verified model right now is the Peugeot XP400 GT: odometer, fuel, range, RPM and battery come straight from the dashboard over Bluetooth, and rides start by themselves when you turn on the ignition. Other models are experimental and not tested. In <strong>Settings › Smart Bike compatibility</strong> you can run a connection test with your own bike and send us the report, which helps us support more models.</p>
+<p>The verified model right now is the Peugeot XP400 GT: odometer, fuel, range, RPM and battery come straight from the dashboard over Bluetooth, rides start by themselves when you turn on the ignition, and the dashboard's fuel use is checked against your real fill-ups. If the connection drops, Vorda recovers on its own, and you can also tap <strong>Connect</strong> on the live screen. Other models are experimental and not tested. In <strong>Settings › Smart Bike compatibility</strong> you can run a connection test with your own bike and send us the report, which helps us support more models.</p>
 <h3>How do I delete all my data?</h3>
-<p>Deleting the app removes the data on your device. If you used iCloud sync, you can also delete it in iPhone Settings › [your name] › iCloud › Manage Account Storage › Vorda.</p>
+<p>Deleting the app removes the data on your device. If you used iCloud backup, you can also delete it with "Delete iCloud data, start fresh and back up" when you reinstall, or in iPhone Settings › [your name] › iCloud › Manage Account Storage › Vorda.</p>
 <h3>Do tips unlock anything?</h3>
 <p>No. All of Vorda's features are free. "Buy me a coffee" is purely optional support.</p>
 </div>
