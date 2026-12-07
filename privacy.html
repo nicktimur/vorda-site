@@ -12,6 +12,7 @@
   h1 { font-size: 28px; margin-bottom: 4px; }
   h2 { font-size: 19px; margin-top: 32px; color: var(--accent); }
   .muted { opacity: .7; font-size: 14px; }
+  ul { padding-left: 20px; } li { margin: 6px 0; }
   hr { margin: 48px 0; border: 0; border-top: 1px solid currentColor; opacity: .15; }
 </style>
 </head>
@@ -62,6 +63,15 @@
 <h2>Dışa aktarma ve yedekleme</h2>
 <p>PDF servis raporu, CSV dışa aktarma, motor geçmişi dosyası ya da QR kodu, sürüş paylaşımı veya tam yedek oluşturduğunda dosya, senin seçtiğin konuma (örneğin Dosyalar, iCloud Drive veya paylaştığın bir uygulama) kaydedilir. iCloud yedeklemeyi değiştirirken alınan otomatik tam yedek cihazındaki Dosyalar › Vorda klasörüne yazılır. Bu dosyaların nereye gideceğine sen karar verirsin; o hizmetlerin kendi gizlilik politikaları geçerlidir.</p>
 
+<h2>Android sürümü</h2>
+<p>Bu politika Vorda'nın Google Play'deki Android sürümü için de geçerlidir. Android'de farklı olanlar şunlardır:</p>
+<ul>
+<li><strong>Yedekleme:</strong> iCloud yerine Android'in kendi yedeklemesi kullanılır. Telefonunda Google yedeklemesi açıksa motorların, kayıtların, sürüşlerin ve ayarların Google hesabına, Google'ın uygulama verisi yedeğiyle kendiliğinden yedeklenir; fotoğraflar boyut sınırı yüzünden bu yedeğe girmez (cihazdan cihaza aktarmada gelir). Bluetooth eşleşmesi ve park yeri gibi cihaza özgü bilgiler yedeğe girmez. Bu yedeği Vorda yönetmez ve göremez; Android ayarlarından ya da Vorda'da Ayarlar › Google yedekleme ayarları'ndan kapatabilirsin. Yedek Google'ın gizlilik politikasına tabidir.</li>
+<li><strong>Fiş tarama:</strong> metin Google'ın ML Kit kütüphanesiyle cihazında okunur; fiş fotoğrafı ve metni Vorda'nın sunucusuna gönderilmez. "Yazarak ekle" ve hava durumu önerileri Android'de yoktur.</li>
+<li><strong>Haritalar ve iller:</strong> sürüş haritaları OpenStreetMap'ten yüklenir (harita görüntüsü isteyen cihazın IP adresini görür, rotayı görmez). Gezilen illeri bulmak için rota noktaları Android'in adres servisine (Geocoder) sorulur. Gösterge navigasyonu Android'de yoktur.</li>
+<li><strong>Sürüş kaydı:</strong> sürüş sırasında konum, ekranda kalıcı bir bildirim gösteren ön plan hizmetiyle kullanılır ve sürüş bitince durur. Smart Bike Bluetooth izinleri yalnız motoruna bağlanmak için istenir.</li>
+<li><strong>Bahşiş ve değerlendirme:</strong> ödemeler Google Play üzerinden işlenir; Vorda ödeme bilgilerini görmez. Değerlendirme isteği Google Play'in kendi penceresiyle gösterilir.</li>
+</ul>
 <h2>Çocuklar</h2>
 <p>Vorda kimseden, çocuklar dahil, kişisel veri toplamaz.</p>
 
@@ -114,6 +124,15 @@
 <p>When you send feedback from Settings, your device's email app opens. The app version, device model, iOS version and app language are added to the email; you can see and remove them before sending. The email goes to <a href="mailto:vordagarage@gmail.com">vordagarage@gmail.com</a> and is used only to reply to you.</p>
 <h2>Export and backup</h2>
 <p>When you create a PDF service report, export a CSV file, share a bike history file, share a ride or create a full backup, the file is saved wherever you choose (for example Files, iCloud Drive, or an app you share it with). The automatic full backup made when you change iCloud backup is written to the Files › Vorda folder on your device. You decide where these files go, and that service's own privacy policy applies.</p>
+<h2>Android version</h2>
+<p>This policy also applies to the Android version of Vorda on Google Play. Here is what is different on Android:</p>
+<ul>
+<li><strong>Backup:</strong> Android's own backup is used instead of iCloud. If Google backup is on for your phone, your bikes, records, rides and settings are backed up to your Google account automatically through Google's app data backup; photos are left out of this backup because of its size limit (they do come along in a device-to-device transfer). Device-specific information such as the Bluetooth pairing and parking spot is not backed up. Vorda doesn't manage or see this backup; you can turn it off in Android settings or in Vorda under Settings › Google backup settings. The backup is subject to Google's privacy policy.</li>
+<li><strong>Receipt scanning:</strong> the text is read on your device with Google's ML Kit library; receipt photos and text are not sent to a Vorda server. "Type to log" and weather suggestions are not available on Android.</li>
+<li><strong>Maps and regions:</strong> ride maps load from OpenStreetMap (the map service sees the requesting device's IP address, not the route). To find the regions you've ridden through, route points are looked up with Android's address service (Geocoder). Dashboard navigation is not available on Android.</li>
+<li><strong>Ride recording:</strong> during a ride, location is used by a foreground service that shows a persistent notification, and it stops when the ride ends. Smart Bike's Bluetooth permissions are requested only to connect to your motorcycle.</li>
+<li><strong>Tips and ratings:</strong> payments are handled by Google Play; Vorda never sees your payment details. The rating request is shown with Google Play's own dialog.</li>
+</ul>
 <h2>Children</h2>
 <p>Vorda does not collect personal data from anyone, including children.</p>
 <h2>Changes</h2>
